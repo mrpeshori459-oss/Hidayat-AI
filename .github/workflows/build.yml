@@ -19,8 +19,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK Licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
+          yes | sdkmanager --sdk_root="$SDK_ROOT" --licenses || true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
