@@ -1,4 +1,0 @@
-#!/bin/sh
-set -e
-GRADLE_JAR="$HOME/.gradle/wrapper/dists/gradle-8.7-bin/gradle-wrapper.jar"
-exec gradle assembleDebug
